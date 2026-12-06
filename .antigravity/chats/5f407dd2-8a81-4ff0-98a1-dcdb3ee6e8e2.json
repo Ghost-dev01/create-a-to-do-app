@@ -3,6 +3,43 @@
   "name": "Create a to-do app",
   "createdAt": "2026-12-06T03:47:39.473Z",
   "filename": "5f407dd2-8a81-4ff0-98a1-dcdb3ee6e8e2.json",
-  "geminiStarted": false,
-  "messages": []
+  "geminiStarted": true,
+  "messages": [
+    {
+      "id": "ed72b706-1efd-4ef9-b8b9-c99a1c3b52b9",
+      "role": "user",
+      "content": "Create a to-do app",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-06T03:48:18.896Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "2412f662-ff26-4ffe-9e7c-deec204b8b51",
+      "role": "agent",
+      "content": "error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.\n\nAlternatively, try signing in with another personal Google account.\n\nPlease verify your account in your browser to continue:\nhttps://accounts.google.com/v3/signin/continue?plt=AKgnsbudvYjNyOH1WrVAJWMlNoUAB7JRDDvEIvjdmvUAVIJNaN56azkF4WpMBDJjrgG_Mhh0XUAWaA2lW8JI_4fJcuNd40WItG8oAS8-nU347I94M_RSTY0mH6kMmK5DyBDouTlRYipY&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser\nEligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.\n\nAlternatively, try signing in with another personal Google account.\n\nPlease verify your account in your browser to continue:\nhttps://accounts.google.com/v3/signin/continue?plt=AKgnsbudvYjNyOH1WrVAJWMlNoUAB7JRDDvEIvjdmvUAVIJNaN56azkF4WpMBDJjrgG_Mhh0XUAWaA2lW8JI_4fJcuNd40WItG8oAS8-nU347I94M_RSTY0mH6kMmK5DyBDouTlRYipY&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser",
+      "status": "error",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "ed72b706-1efd-4ef9-b8b9-c99a1c3b52b9",
+      "created_at": "2026-12-06T03:48:20.397Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "022e9477-42a8-4a23-8132-7e90e11d098b",
+      "role": "user",
+      "content": "Create a to-do app",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-06T03:49:40.793Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }

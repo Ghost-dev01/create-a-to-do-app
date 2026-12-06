@@ -1,0 +1,17 @@
+{
+  "name": "create-a-to-do-app",
+  "version": "1.0.0",
+  "description": "A clean, fast, accessible To-Do web application with zero external dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "todo",
+    "tasks",
+    "productivity",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taskflow — To-Do App</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">✓</div>
+          <div>
+            <h1>Taskflow</h1>
+            <p class="subtitle">Organize what matters, one step at a time.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="export-btn"
+            class="btn btn-ghost"
+            title="Export tasks as JSON"
+          >
+            Export
+          </button>
+          <label class="btn btn-ghost file-btn" title="Import tasks from JSON">
+            Import
+            <input type="file" id="import-input" accept="application/json,.json" hidden />
+          </label>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn-icon"
+            aria-label="Toggle color theme"
+            title="Toggle theme"
+          >
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-card">
+        <section class="progress-section" aria-label="Task progress">
+          <div class="progress-stats">
+            <span id="stats-summary">0 active · 0 completed</span>
+            <span id="stats-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </section>
+
+        <form id="task-form" class="task-form" novalidate>
+          <div class="form-primary-row">
+            <label for="task-title" class="sr-only">New task title</label>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              placeholder="Add a new task... (Press N to focus)"
+              maxlength="200"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </div>
+
+          <div class="form-meta-row">
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="task-due">Due date</label>
+              <input id="task-due" name="dueDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="task-category">Category</label>
+              <input
+                id="task-category"
+                name="category"
+                type="text"
+                list="category-suggestions"
+                placeholder="e.g. Work, Personal"
+                maxlength="32"
+              />
+              <datalist id="category-suggestions">
+                <option value="Work"></option>
+                <option value="Personal"></option>
+                <option value="Shopping"></option>
+                <option value="Health"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-notes-row">
+            <label for="task-notes" class="sr-only">Task notes</label>
+            <input
+              id="task-notes"
+              name="notes"
+              type="text"
+              placeholder="Optional notes or details..."
+              maxlength="500"
+              autocomplete="off"
+            />
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+
+        <section class="toolbar" aria-label="Filter and sort tasks">
+          <div class="filter-tabs" role="tablist" aria-label="Filter by status">
+            <button type="button" class="tab active" data-status="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="tab" data-status="active" role="tab" aria-selected="false">Active</button>
+            <button type="button" class="tab" data-status="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label for="search-input" class="sr-only">Search tasks</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search... (/)"
+              aria-label="Search tasks"
+            />
+
+            <label for="filter-priority" class="sr-only">Filter by priority</label>
+            <select id="filter-priority" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option value="high">High priority</option>
+              <option value="medium">Medium priority</option>
+              <option value="low">Low priority</option>
+            </select>
+
+            <label for="filter-category" class="sr-only">Filter by category</label>
+            <select id="filter-category" aria-label="Filter by category">
+              <option value="all">All categories</option>
+            </select>
+
+            <label for="sort-select" class="sr-only">Sort tasks</label>
+            <select id="sort-select" aria-label="Sort tasks">
+              <option value="manual">Custom order</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="dueDate">Due date</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+        </section>
+
+        <ul id="task-list" class="task-list" aria-label="To-do items"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title" id="empty-title">No tasks yet</p>
+          <p class="empty-copy" id="empty-copy">Add your first task above to get started.</p>
+        </div>
+
+        <footer class="list-footer">
+          <button type="button" id="toggle-all-btn" class="btn btn-ghost btn-sm">
+            Mark all complete
+          </button>
+          <span class="drag-hint" id="drag-hint">Tip: Drag tasks to reorder in Custom order</span>
+          <button type="button" id="clear-completed-btn" class="btn btn-ghost btn-sm danger-text">
+            Clear completed
+          </button>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-undo" class="toast-action" hidden>Undo</button>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
